@@ -8,6 +8,14 @@ import Footer from "./components/Footer.jsx";
 import Home from "./pages/Home.jsx";
 import Productos from "./pages/Productos.jsx";
 import DetalleProducto from "./pages/DetalleProducto.jsx";
+import Administracion from "./pages/Administracion.jsx";
+/**
+ * Componente principal de la aplicación.
+ * Define la estructura global que incluye el Header, el área de contenido principal con rutas
+ * y el Footer. Maneja la navegación de la aplicación utilizando React Router.
+ *
+ * @returns {JSX.Element} Aplicación con Header, Rutas y Footer.
+ */
 function App() {
   return (
     <>
@@ -18,7 +26,8 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/Inicio" element={<Navigate to="/" />} />
           <Route path="/Productos" element={<Productos />} />
-          <Route path="/Productos/:id" element={<DetalleProducto/>} />
+          <Route path="/Productos/:id" element={<DetalleProducto />} />
+          <Route path="/Administracion" element={<Administracion />} />
           <Route
             path="*"
             element={

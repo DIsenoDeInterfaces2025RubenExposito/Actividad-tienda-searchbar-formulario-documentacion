@@ -2,7 +2,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import ProductCard from "./ProductCard";
-import muebles from "../data/muebles";
+
 import "../theme/styles/index.css";
 
 /**
@@ -10,9 +10,11 @@ import "../theme/styles/index.css";
  * Cada producto es clickeable y navega a su página de detalle.
  * Incluye atributos de accesibilidad (role, aria-labelledby, tabIndex).
  *
+ * @param {Object} props - Propiedades del componente.
+ * @param {Array} props.muebles - Lista de muebles para mostrar en la cuadrícula.
  * @returns {JSX.Element} Cuadrícula de productos con enlaces a páginas de detalle
  */
-export default function ProductGrid() {
+export default function ProductGrid({ muebles }) {
   return (
     <main id="main-content" role="main" tabIndex="-1">
       <section aria-labelledby="main-section-title" className="product-grid">

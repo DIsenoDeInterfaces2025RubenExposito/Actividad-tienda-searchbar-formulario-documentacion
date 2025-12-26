@@ -21,6 +21,9 @@ export default function BurgerNav() {
         <NavLink to="/Productos" className="nav-link">
           Productos
         </NavLink>
+        <NavLink to="/Administracion" className="nav-link">
+          Administracion
+        </NavLink>
       </div>
 
       {/* Mobile Menu (Burger) */}
@@ -46,6 +49,13 @@ export default function BurgerNav() {
             onClick={() => setOpen(false)}
           >
             Productos
+          </NavLink>
+          <NavLink
+            to="/Administracion"
+            className="burger-link"
+            onClick={() => setOpen(false)}
+          >
+            Administracion
           </NavLink>
         </nav>
       </nav>

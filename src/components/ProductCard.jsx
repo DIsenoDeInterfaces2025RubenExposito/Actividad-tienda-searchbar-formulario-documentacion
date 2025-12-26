@@ -10,29 +10,24 @@
  * @returns {JSX.Element} Tarjeta de producto con imagen, nombre y precio formateado
  */
 export default function ProductCard({ nombre, precio, imagen, descripcion }) {
-  //* SI no formateo el precio el precio a euros no queda bien
   // Formatear el precio a euros
-  // Usamos Intl.NumberFormat para formatear el número como moneda
-  // 'es-ES' es el locale para español de España, y 'EUR' es la moneda Euro
   const precioFormateado = new Intl.NumberFormat("es-ES", {
     style: "currency",
     currency: "EUR",
-  }).format(precio);
+  }).format(precio || 0);
 
   return (
-    /*Para moverse con el tabulador entre los productos te obliga a tabular 
-    2 veces pra cambiar de producto, el problema se soluciona al eliminar el atributo 
-    tabIndex="0" no se el porque (creo que es por el Link de ProductGrid).*/
-
-    <article
-      //tabIndex="0"
-      className="product-card"
-    >
+    <article className="product-card">
       <div className="product-image-wrap">
-        <img src={imagen} alt={nombre} className="product-image" />
+        <img
+          src={imagen || ""}
+          alt={nombre || "Producto"}
+          className="product-image"
+        />
       </div>
-      <h3 className="product-name">{nombre}</h3>
+      <h3 className="product-name">{nombre || "Cargando..."}</h3>
       <p className="product-price">{precioFormateado}</p>
+
       {/* Descripción comentada para que no se muestre en el catalogo de productos*/}
       {/*<p className="product-description">{descripcion}</p>*/}
     </article>

@@ -1,0 +1,48 @@
+---
+id: ProductCard
+title: Tarjeta de Producto (<ProductCard />)
+---
+
+# ProductCard
+
+El componente `ProductCard` es la unidad básica de visualización en el catálogo de productos. Está diseñado para presentar de forma atractiva la información esencial de cada mueble.
+
+## Ejemplo Interactivo
+
+Representación del componente renderizada directamente desde Storybook.
+
+<iframe
+  src="http://localhost:6006/iframe.html?id=components-productcard-narrativa--default&viewMode=story"
+  width="100%"
+  height="400px"
+/>
+
+---
+
+## Características
+
+### Diseño y Estética
+
+- **Adaptabilidad**: La imagen se ajusta automáticamente al contenedor.
+- **Formateado de Moneda**: El precio se procesa internamente con `Intl.NumberFormat`, garantizando que siempre se vea en el formato local de Euros (€).
+
+### Notas Técnicas
+
+- La descripción del producto está integrada en el DOM pero actualmente oculta mediante CSS/comentarios para mantener la limpieza visual en el catálogo principal.
+
+---
+
+## Accesibilidad
+
+- **Semántica**: Utiliza la etiqueta `<article>` para delimitar cada producto.
+- **Imágenes**: Se asegura de que el atributo `alt` siempre contenga el nombre del producto para usuarios de lectores de pantalla.
+
+## Propiedades
+
+| Prop         | Tipo     | Descripción                      |
+| :----------- | :------- | :------------------------------- |
+| `nombre`     | `string` | Nombre comercial del producto.   |
+| `precio`     | `number` | Valor numérico del producto.     |
+| `imagen`     | `string` | URL de la imagen a mostrar.      |
+| `puntuacion` | `number` | Calificación del producto (1-5). |
+| `descripcion`| `string` | Descripción del producto.        |
